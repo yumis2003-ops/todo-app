@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Plan</title>
+    <meta name="description" content="A premium Todo list with progress tracking inspired by Starbucks design system.">
+    <!-- Using Inter as SoDoSans substitute -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="feature-band">
+        <div class="container feature-content">
+            <div class="header-text">
+                <h1>Today's Plan</h1>
+                <p class="subtitle">Stay focused. Track your progress. Earn your rewards.</p>
+            </div>
+            
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Your Progress</span>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-caption" id="progressCaption">As you complete more tasks...</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <div class="card todo-card">
+            <form id="todoForm" class="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todoInput" placeholder=" " autocomplete="off" required>
+                    <label for="todoInput">What needs to be done?</label>
+                </div>
+                <button type="submit" class="btn-primary">Add Task</button>
+            </form>
+
+            <div class="todo-stats">
+                <span class="tasks-count" id="tasksCount">0 tasks</span>
+                <button class="btn-text" id="clearCompletedBtn">Clear completed</button>
+            </div>
+
+            <ul id="todoList" class="todo-list">
+                <!-- Todo items will be inserted here dynamically -->
+            </ul>
+        </div>
+    </main>
+
+    <!-- Frap Floating CTA -->
+    <button class="frap-btn" id="frapBtn" aria-label="Quick Add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

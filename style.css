@@ -1,0 +1,420 @@
+:root {
+    /* Color Palette */
+    --starbucks-green: #006241;
+    --green-accent: #00754A;
+    --house-green: #1E3932;
+    --green-uplift: #2b5148;
+    --green-light: #d4e9e2;
+    
+    --gold: #cba258;
+    
+    --white: #ffffff;
+    --neutral-cool: #f9f9f9;
+    --neutral-warm: #f2f0eb;
+    --ceramic: #edebe9;
+    --black: #000000;
+    
+    --text-black: rgba(0, 0, 0, 0.87);
+    --text-black-soft: rgba(0, 0, 0, 0.58);
+    --text-white: rgba(255, 255, 255, 1);
+    --text-white-soft: rgba(255, 255, 255, 0.70);
+    --rewards-green: #33433d;
+    
+    --red: #c82014;
+    --valid-tint: hsl(160 32% 87% / 33%);
+    
+    /* Typography */
+    --font-primary: 'Inter', "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --letter-spacing-tight: -0.01em;
+    --letter-spacing-heading: -0.16px;
+    
+    /* Geometry */
+    --pill-radius: 50px;
+    --card-radius: 12px;
+    
+    /* Spacing */
+    --space-1: 0.4rem;
+    --space-2: 0.8rem;
+    --space-3: 1.6rem;
+    --space-4: 2.4rem;
+    --space-5: 3.2rem;
+    --space-6: 4rem;
+    --space-7: 4.8rem;
+    --space-8: 5.6rem;
+    --space-9: 6.4rem;
+    
+    /* Shadows & Depth */
+    --card-shadow: 0px 0px 0.5px 0px rgba(0,0,0,0.14), 0px 1px 1px 0px rgba(0,0,0,0.24);
+    --frap-base-shadow: 0 0 6px rgba(0,0,0,0.24);
+    --frap-ambient-shadow: 0 8px 12px rgba(0,0,0,0.14);
+    
+    /* Transitions */
+    --transition-fast: all 0.2s ease;
+    --transition-spring: 0.3s cubic-bezier(0.32, 2.32, 0.61, 0.27);
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--neutral-warm);
+    color: var(--text-black);
+    font-size: 1.6rem; /* 16px */
+    line-height: 1.5;
+    letter-spacing: var(--letter-spacing-tight);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: var(--space-8);
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--space-4);
+    }
+}
+
+/* Feature Band (Hero Header) */
+.feature-band {
+    background-color: var(--house-green);
+    color: var(--text-white);
+    padding: var(--space-6) 0;
+    margin-bottom: var(--space-5);
+}
+
+.feature-content h1 {
+    font-size: 3.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: var(--letter-spacing-heading);
+    margin-bottom: var(--space-2);
+}
+
+.subtitle {
+    font-size: 1.6rem;
+    color: var(--text-white-soft);
+    margin-bottom: var(--space-5);
+}
+
+/* Progress Bar (Starbucks Rewards Style) */
+.progress-section {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--card-radius);
+    padding: var(--space-4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.progress-label {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.progress-text {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    margin-bottom: var(--space-2);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--gold);
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.progress-caption {
+    font-size: 1.3rem;
+    color: var(--text-white-soft);
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--space-4);
+}
+
+.todo-card {
+    margin-top: calc(var(--space-4) * -1);
+}
+
+/* Forms & Inputs */
+.todo-form {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    align-items: flex-end;
+}
+
+@media (max-width: 480px) {
+    .todo-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.input-group {
+    position: relative;
+    flex: 1;
+}
+
+.input-group input {
+    width: 100%;
+    border: 1px solid #d6dbde;
+    border-radius: 4px;
+    padding: 2.4rem 1.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 1.6rem;
+    color: var(--text-black);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.input-group input:focus {
+    border-color: var(--green-accent);
+}
+
+.input-group label {
+    position: absolute;
+    left: 1.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    color: var(--text-black-soft);
+    pointer-events: none;
+    transition: var(--transition-fast);
+}
+
+/* Floating label logic */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: 1.4rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-black);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--green-accent);
+    color: var(--text-white);
+    border: 1px solid var(--green-accent);
+    border-radius: var(--pill-radius);
+    padding: 1.2rem 2.4rem; /* larger padding for touch */
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--text-black-soft);
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-text:hover {
+    color: var(--text-black);
+}
+
+/* Todo List */
+.todo-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--ceramic);
+}
+
+.tasks-count {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-black);
+}
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: var(--space-3);
+    background-color: var(--white);
+    border: 1px solid var(--ceramic);
+    border-radius: 8px;
+    transition: var(--transition-fast);
+}
+
+.todo-item:hover {
+    background-color: var(--neutral-cool);
+}
+
+.todo-item.completed {
+    background-color: var(--valid-tint);
+    border-color: transparent;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-black-soft);
+}
+
+/* Custom Checkbox */
+.todo-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 2px solid #d6dbde;
+    border-radius: 50%;
+    margin-right: var(--space-3);
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.todo-checkbox:checked {
+    background-color: var(--green-accent);
+    border-color: var(--green-accent);
+    animation: bounce 0.3s cubic-bezier(0.32, 2.32, 0.61, 0.27);
+}
+
+.todo-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%) rotate(45deg);
+    width: 0.6rem;
+    height: 1.2rem;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 1.6rem;
+    color: var(--text-black);
+    transition: var(--transition-fast);
+    word-break: break-word;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-black-soft);
+    cursor: pointer;
+    padding: var(--space-1);
+    opacity: 0;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    color: var(--red);
+}
+
+/* Frap Floating CTA */
+.frap-btn {
+    position: fixed;
+    bottom: var(--space-4);
+    right: var(--space-4);
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 50%;
+    background-color: var(--green-accent);
+    color: var(--white);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--frap-base-shadow), var(--frap-ambient-shadow);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    transform: translateY(calc(-1 * 0.8rem)); /* touch offset */
+    z-index: 100;
+}
+
+.frap-btn:active {
+    transform: translateY(calc(-1 * 0.8rem)) scale(0.95);
+    box-shadow: var(--frap-base-shadow), 0 8px 12px rgba(0,0,0,0);
+}
+
+.frap-btn svg {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+/* Animations */
+@keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item {
+    animation: slideIn 0.3s ease-out forwards;
+}
